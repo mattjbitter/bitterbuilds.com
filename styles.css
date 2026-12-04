@@ -173,6 +173,23 @@ main h1 { margin-bottom: 32px; font-size: 34px; line-height: 1.2; letter-spacing
 .centered { text-align: center; }
 .centered .cover, .centered .wordmark, .centered .signup-row { margin-left: auto; margin-right: auto; }
 
+/* Past newsletter editions */
+
+.editions { margin-top: 64px; text-align: left; }
+.editions h2 { margin-bottom: 8px; color: var(--quiet); font-family: var(--sans); font-size: 13px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; }
+.editions ul { list-style: none; border-top: 1px solid var(--rule); }
+.editions li { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.editions a { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; text-decoration: none; }
+.edition-title { color: var(--ink); font-size: 21px; line-height: 1.35; }
+.editions a:hover .edition-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.editions time { flex: none; color: var(--quiet); font-family: var(--sans); font-size: 13px; }
+.edition-subtitle { display: block; margin-top: 2px; color: var(--quiet); font-size: 17px; line-height: 1.45; }
+
+@media (max-width: 620px) {
+  .editions a { flex-direction: column; gap: 2px; }
+  .editions time { order: -1; }
+}
+
 /* Work with me */
 
 .actions { display: flex; gap: 8px; margin-top: 20px; }

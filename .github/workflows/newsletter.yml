@@ -1,0 +1,44 @@
+# Keeps the "Past editions" list on /newsletter/ in sync with beehiiv.
+# Every 4 hours it reads the public beehiiv sitemap; if there's a new edition it
+# commits the updated page and asks GitHub Pages to republish the site.
+# It can also be run by hand from the Actions tab ("Run workflow").
+
+name: Refresh newsletter editions
+
+on:
+  schedule:
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: newsletter-editions
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read the latest editions from beehiiv
+        run: python scripts/update_newsletter.py
+
+      - name: Publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then
+            echo "No new editions."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update newsletter editions"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
