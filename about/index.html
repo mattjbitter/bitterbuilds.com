@@ -3,33 +3,90 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About – Matt Bitter</title>
-  <meta name="description" content="matt bitter, better known online as bitterbuilds: videos about productivity, psychology, and tech.">
-  <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+  <title>About | Matt Bitter</title>
+  <meta name="description" content="Matt Bitter, better known online as Bitterbuilds: videos about productivity, psychology, and tech.">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" href="/assets/favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="icon" href="/assets/favicon-192.png?v=2" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=23">
+  <link rel="preload" href="/fonts/BitterbuildsSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=44">
+  <script>
+    // Arriving from another page of this site: start hidden so the page can slide up into place
+    try {
+      const nav = performance.getEntriesByType('navigation')[0];
+      if (document.referrer && new URL(document.referrer).origin === location.origin && nav?.type === 'navigate'
+          && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('arriving');
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/vendor/holo-card/holo-card.css">
+  <script src="/vendor/holo-card/holo-card.js?v=3" type="module"></script>
+  <script src="/script.js?v=32" defer></script>
 </head>
 <body>
-  <nav class="nav" aria-label="Main">
-    <a href="/">Home</a>
-    <a href="/newsletter/">Newsletter</a>
-    <a href="/about/" aria-current="page">About</a>
-  </nav>
+  <div class="page">
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/about/" aria-current="page">About</a>
+      <a href="/newsletter/">Newsletter</a>
+      <a href="/work/">Work with me</a>
+      <span class="nav-social">
+        <a href="https://x.com/bitterbuilds" target="_blank" rel="me noopener" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg></a>
+        <a href="https://www.instagram.com/bitterbuilds/" target="_blank" rel="me noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/><path d="M16.5 7.5v.01"/></svg></a>
+        <a href="https://www.tiktok.com/@bitterbuilds" target="_blank" rel="me noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.917v4.034a9.948 9.948 0 0 1 -5 -1.951v4.5a6.5 6.5 0 1 1 -8 -6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917z"/></svg></a>
+        <a href="https://www.youtube.com/@bitterbuilds" target="_blank" rel="me noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 9l5 3l-5 3z"/></svg></a>
+        <a href="https://substack.com/@bitterbuilds" target="_blank" rel="me noopener" aria-label="Substack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14M5 8h14M5 12h14v8.5l-7 -4l-7 4z"/></svg></a>
+        <a href="https://www.linkedin.com/in/matthewjbitter/" target="_blank" rel="me noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 1 0 -4 0"/></svg></a>
+      </span>
+    </nav>
+    <main>
+      <h1>Hi, I&rsquo;m Matt Bitter.</h1>
+      <div class="about-card">
+        <div class="holo-card" role="img" aria-label="Bitterbuilds trading card: 800k+ on Instagram, 100M+ views. Moves: Content maxxing and Yap Video. Weakness: scheduling.">
+          <span class="holo-card__shadow"></span>
+          <div class="holo-card__rotor">
+            <div class="holo-card__face"><img src="/assets/card.webp?v=3" alt="" draggable="false"></div>
+          </div>
+        </div>
+      </div>
 
-  <main class="section">
-    <div class="about rise">
-      <img class="window" src="/assets/window.webp" width="260" height="300" alt="An open window looking out to a blue sea, a curtain blowing in the breeze">
-      <h1 class="label">About</h1>
-      <p>i'm matt, better known online as bitterbuilds. i build things and make videos about productivity, psychology, and tech to help you live a more meaningful life and realize your brain's potential. 800k+ people follow along on <a href="https://www.instagram.com/bitterbuilds/" target="_blank" rel="noopener">instagram</a>, and the videos have passed 100M views.</p>
-      <p>over 1 million people have used <a href="https://unprompted.cool" target="_blank" rel="noopener">unprompted</a>, a free site I built to help people think more clearly and speak with confidence.</p>
-      <p>i also write <a href="/newsletter/">counter/productive</a>, a newsletter on how to counter the noise &amp; produce what matters.</p>
-      <p>when i'm not filming, i'm probably wining and dining my way through nyc, getting checkmated, or working on <a href="https://on.soundcloud.com/u555szQeBcAudJnEdq" target="_blank" rel="noopener">music</a>.</p>
-    </div>
-  </main>
+      <section class="block">
+        <h2>A tldr timeline</h2>
+        <dl class="facts">
+          <dt>2003&ndash;2020</dt><dd>Born and raised in Minnesota. Was set on pursuing medicine.</dd>
+          <dt>2021&ndash;2024</dt><dd>Rejected by every college but one. Went to my state school and studied finance.</dd>
+          <dt>2025</dt><dd>Moved into my parents&rsquo; house and entered the workforce in corporate finance. Lost, burnt out, and unsure what was next.</dd>
+          <dt class="year">2026</dt>
+          <dt class="sub">Jan&ndash;Jun</dt><dd>Found content and realized I had a unique perspective to share. Gave it every free hour I had.</dd>
+          <dt class="sub">Jul&ndash;Dec</dt><dd>Quit my job, moved to New York, and grew a 1M+ audience and a multiple six-figure business.</dd>
+        </dl>
+      </section>
+
+      <section class="block">
+        <div class="prose">
+          <p>I'm Matt, better known online as Bitterbuilds. I build things and make videos about productivity, psychology, and tech to help you live a more meaningful life and realize your brain's potential. 900k+ people follow along on <a href="https://www.instagram.com/bitterbuilds/" target="_blank" rel="noopener">Instagram</a>, and the videos have passed 100M views.</p>
+          <p>Over 1 million people have used <a href="https://unprompted.cool" target="_blank" rel="noopener">Unprompted</a>, a free site I built to help people think more clearly and speak with confidence.</p>
+          <p>I also write <a href="/newsletter/">counter/productive</a>, a newsletter on how to counter the noise &amp; produce what matters.</p>
+          <p>When I'm not filming, I'm probably wining and dining my way through NYC, getting checkmated, or working on <a href="https://on.soundcloud.com/u555szQeBcAudJnEdq" target="_blank" rel="noopener">music</a>.</p>
+          <p>You can find me on <a href="https://x.com/bitterbuilds" target="_blank" rel="noopener">X</a>, <a href="https://www.instagram.com/bitterbuilds/" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.tiktok.com/@bitterbuilds" target="_blank" rel="noopener">TikTok</a>, <a href="https://www.youtube.com/@bitterbuilds" target="_blank" rel="noopener">YouTube</a>, <a href="https://substack.com/@bitterbuilds" target="_blank" rel="noopener">Substack</a> and <a href="https://www.linkedin.com/in/matthewjbitter/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+        </div>
+      </section>
+
+      <section class="signup">
+        <h2>Sign up for counter/productive</h2>
+        <p>Productivity advice that runs counter to everything you&rsquo;ve been told. How to counter the noise &amp; produce what matters.</p>
+        <!-- beehiiv magic link for counter/productive -->
+        <form action="https://magic.beehiiv.com/v1/e3fe854d-2c13-4197-8a7b-e487a5791efd" method="get" target="_blank" rel="noopener">
+          <div class="signup-row">
+            <input type="email" name="email" placeholder="Your email address" aria-label="Your email address" autocomplete="email" required>
+            <button type="submit">Subscribe</button>
+          </div>
+          <p class="note">Free. Unsubscribe anytime.</p>
+        </form>
+      </section>
+    </main>
+  </div>
 </body>
 </html>
