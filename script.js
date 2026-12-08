@@ -111,3 +111,41 @@ copyButton?.addEventListener('click', async () => {
     showToast(email);
   }
 });
+
+// 30 min call page: once a Calendly link is set on the booking box, load Calendly's calendar into it
+const booking = document.querySelector('.booking-widget');
+if (booking?.dataset.url) {
+  const url = new URL(booking.dataset.url);
+  url.searchParams.set('hide_gdpr_banner', '1');
+  url.searchParams.set('background_color', 'f6f2e8');
+  url.searchParams.set('text_color', '141414');
+  url.searchParams.set('primary_color', '141414');
+  booking.replaceChildren();
+  booking.classList.add('calendly-inline-widget', 'is-live');
+  booking.dataset.url = url.href;
+  booking.dataset.resize = 'true'; // let the calendar grow to its full height instead of scrolling inside a box
+  const calendly = document.createElement('script');
+  calendly.src = 'https://assets.calendly.com/assets/external/widget.js';
+  calendly.async = true;
+  document.head.append(calendly);
+}
+
+// 30 min call page (phones): show the booking bar once the top button has scrolled away,
+// and hide it again when the second booking button comes into view
+const bookBar = document.getElementById('bookBar');
+const heroCta = document.getElementById('hero-cta');
+const resultsCta = document.getElementById('results-cta');
+if (bookBar && heroCta && resultsCta) {
+  const update = () => {
+    const pastHero = heroCta.getBoundingClientRect().bottom < 0;
+    const nearSecond = resultsCta.getBoundingClientRect().top < innerHeight;
+    const show = pastHero && !nearSecond;
+    if (show === bookBar.classList.contains('show')) return;
+    bookBar.classList.toggle('show', show);
+    bookBar.setAttribute('aria-hidden', String(!show));
+    bookBar.tabIndex = show ? 0 : -1;
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update, { passive: true });
+  update();
+}
