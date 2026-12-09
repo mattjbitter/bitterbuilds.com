@@ -119,7 +119,7 @@ if (booking?.dataset.url) {
   url.searchParams.set('hide_gdpr_banner', '1');
   url.searchParams.set('background_color', 'f6f2e8');
   url.searchParams.set('text_color', '141414');
-  url.searchParams.set('primary_color', '141414');
+  url.searchParams.set('primary_color', '2e7d4a'); // site green: open days stand out from booked ones
   // A loading wheel shows until Calendly says the calendar is on screen
   const loader = document.createElement('div');
   loader.className = 'booking-loader';
