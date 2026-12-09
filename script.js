@@ -120,7 +120,22 @@ if (booking?.dataset.url) {
   url.searchParams.set('background_color', 'f6f2e8');
   url.searchParams.set('text_color', '141414');
   url.searchParams.set('primary_color', '141414');
-  booking.replaceChildren();
+  // A loading wheel shows until Calendly says the calendar is on screen
+  const loader = document.createElement('div');
+  loader.className = 'booking-loader';
+  loader.setAttribute('role', 'status');
+  loader.innerHTML = '<span class="booking-spinner" aria-hidden="true"></span><span class="visually-hidden">Loading the calendar</span>';
+  booking.replaceChildren(loader);
+  const ready = () => {
+    if (loader.classList.contains('done')) return;
+    loader.classList.add('done');
+    booking.classList.add('is-ready');
+    setTimeout(() => loader.remove(), 400);
+  };
+  addEventListener('message', (event) => {
+    if (event.origin === 'https://calendly.com' && /^calendly\./.test(event.data?.event ?? '')) ready();
+  });
+  setTimeout(ready, 12000); // never leave the wheel spinning forever
   booking.classList.add('calendly-inline-widget', 'is-live');
   booking.dataset.url = url.href;
   booking.dataset.resize = 'true'; // let the calendar grow to its full height instead of scrolling inside a box
