@@ -21,7 +21,9 @@
       }
     } catch {}
   </script>
-  <script src="/script.js?v=42" defer></script>
+  <script src="/script.js?v=43" defer></script>
+  <!-- Umami analytics: visits and booking clicks (no cookies). Only counts on the live site, not local previews -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="e4758a1d-05e1-4654-b1d1-d0c5c6755a46" data-domains="bitterbuilds.com,www.bitterbuilds.com"></script>
 </head>
 <body>
   <div class="page">
@@ -43,7 +45,7 @@
     <main>
       <h1>Scale your content, faster.</h1>
       <p class="lede">A 30-minute 1:1 strategy call with me. I&rsquo;ve built an audience of 1M+ with 200M+ views, and I&rsquo;ve helped creators go from almost nothing to tens of thousands of followers in a few months.</p>
-      <p class="cta-row" id="hero-cta"><a class="button button-dark" href="/call/book/">Book your call</a></p>
+      <p class="cta-row" id="hero-cta"><a class="button button-dark" data-track="Book button: top" href="/call/book/">Book your call</a></p>
       <div class="call-video">
         <iframe src="https://www.youtube-nocookie.com/embed/UH22H3nmqTI?rel=0&amp;playsinline=1" title="Watch this before booking: what you&rsquo;ll get in a 30-minute call with Matt" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
@@ -63,7 +65,7 @@
           </tbody>
         </table>
       </div>
-      <p class="cta-row" id="table-cta"><a class="button button-dark" href="/call/book/">Book your call <span class="price"><s class="price-was"><span class="visually-hidden">Was </span>$450</s> <span class="price-now"><span class="visually-hidden">now </span>$299</span></span></a></p>
+      <p class="cta-row" id="table-cta"><a class="button button-dark" data-track="Book button: below table" href="/call/book/">Book your call <span class="price"><s class="price-was"><span class="visually-hidden">Was </span>$450</s> <span class="price-now"><span class="visually-hidden">now </span>$299</span></span></a></p>
 
       <ul class="stats">
         <li><strong>1M+</strong><span>followers across my platforms</span></li>
@@ -117,13 +119,13 @@
           </div>
           <p class="case-note"><strong>In under 90 days</strong></p>
         </article>
-        <p class="cta-row" id="results-cta"><a class="button button-dark" href="/call/book/">Get results like these &rarr;</a></p>
+        <p class="cta-row" id="results-cta"><a class="button button-dark" data-track="Book button: results" href="/call/book/">Get results like these &rarr;</a></p>
       </section>
 
     </main>
 
     <!-- Phones: a booking bar pinned to the bottom of the screen once the top button is out of view, hidden again near the second button -->
-    <a class="book-bar" id="bookBar" href="/call/book/" aria-hidden="true" tabindex="-1"><span>Book your call</span> <span class="price"><s class="price-was"><span class="visually-hidden">Was </span>$450</s> <span class="price-now"><span class="visually-hidden">now </span>$299</span></span> <span aria-hidden="true">&rarr;</span></a>
+    <a class="book-bar" id="bookBar" data-track="Book button: phone bar" href="/call/book/" aria-hidden="true" tabindex="-1"><span>Book your call</span> <span class="price"><s class="price-was"><span class="visually-hidden">Was </span>$450</s> <span class="price-now"><span class="visually-hidden">now </span>$299</span></span> <span aria-hidden="true">&rarr;</span></a>
   </div>
 
 </body>

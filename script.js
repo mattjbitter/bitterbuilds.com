@@ -54,6 +54,18 @@ if (!reduceMotion && Element.prototype.animate) {
   // Arriving from another page of the site is handled in CSS (.arriving), so it starts before first paint
 }
 
+// Analytics: record a named event in Umami (does nothing if Umami is blocked or hasn't loaded)
+function track(name) {
+  try { window.umami?.track(name)?.catch?.(() => {}); } catch {}
+}
+
+// Links marked data-track are counted when clicked. Umami's own data-umami-event isn't used
+// because it changes pages itself, which would cut off the slide-out below
+document.addEventListener('click', (event) => {
+  const tracked = event.target.closest('[data-track]');
+  if (tracked) track(tracked.dataset.track);
+});
+
 // Leaving for another page of the site: the current page slides up and out, then the next one slides in
 let leaving;
 
@@ -133,7 +145,10 @@ if (booking?.dataset.url) {
     setTimeout(() => loader.remove(), 400);
   };
   addEventListener('message', (event) => {
-    if (event.origin === 'https://calendly.com' && /^calendly\./.test(event.data?.event ?? '')) ready();
+    if (event.origin !== 'https://calendly.com' || !/^calendly\./.test(event.data?.event ?? '')) return;
+    ready();
+    if (event.data.event === 'calendly.date_and_time_selected') track('Calendly: time picked');
+    if (event.data.event === 'calendly.event_scheduled') track('Calendly: booking completed');
   });
   setTimeout(ready, 12000); // never leave the wheel spinning forever
   booking.classList.add('calendly-inline-widget', 'is-live');
