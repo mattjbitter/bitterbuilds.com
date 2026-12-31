@@ -146,15 +146,18 @@ if (booking?.dataset.url) {
 }
 
 // 30 min call page (phones): show the booking bar once the top button has scrolled away,
-// and hide it again when the second booking button comes into view
+// and hide it whenever another booking button is on screen, and from the last one down
 const bookBar = document.getElementById('bookBar');
 const heroCta = document.getElementById('hero-cta');
+const tableCta = document.getElementById('table-cta');
 const resultsCta = document.getElementById('results-cta');
 if (bookBar && heroCta && resultsCta) {
   const update = () => {
     const pastHero = heroCta.getBoundingClientRect().bottom < 0;
-    const nearSecond = resultsCta.getBoundingClientRect().top < innerHeight;
-    const show = pastHero && !nearSecond;
+    const table = tableCta?.getBoundingClientRect();
+    const tableOnScreen = Boolean(table) && table.top < innerHeight && table.bottom > 0;
+    const nearLast = resultsCta.getBoundingClientRect().top < innerHeight;
+    const show = pastHero && !tableOnScreen && !nearLast;
     if (show === bookBar.classList.contains('show')) return;
     bookBar.classList.toggle('show', show);
     bookBar.setAttribute('aria-hidden', String(!show));
