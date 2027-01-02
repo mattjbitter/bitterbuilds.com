@@ -56,8 +56,26 @@ if (!reduceMotion && Element.prototype.animate) {
 
 // Analytics: record a named event in Umami (does nothing if Umami is blocked or hasn't loaded)
 function track(name) {
-  try { window.umami?.track(name)?.catch?.(() => {}); } catch {}
+  try { return window.umami?.track(name)?.catch?.(() => {}); } catch {}
 }
+
+// Top of the booking funnel: being on the site at all, then reaching the call and booking pages.
+// Each counts once per visit (per browser tab), so refreshing or clicking around doesn't inflate it.
+// Waits for load because Umami's script runs after this one
+async function trackOncePerVisit(name) {
+  try {
+    if (sessionStorage.getItem(name)) return;
+    if (window.umami) sessionStorage.setItem(name, '1');
+  } catch {}
+  await track(name);
+}
+
+addEventListener('load', async () => {
+  await trackOncePerVisit('Visit: website'); // sent first, so the steps stay in order for people who land on /call/
+  const path = location.pathname.replace(/\/(index\.html)?$/, '');
+  if (path === '/call') trackOncePerVisit('Visit: call page');
+  if (path === '/call/book') trackOncePerVisit('Visit: booking page');
+});
 
 // Links marked data-track are counted when clicked. Umami's own data-umami-event isn't used
 // because it changes pages itself, which would cut off the slide-out below
